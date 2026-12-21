@@ -1,10 +1,11 @@
+
 fastapi
 uvicorn[standard]
 pydantic
 numpy
 pandas
 scipy
-scikit-learn
+scikit-learn==1.6.1
 xgboost
 shap
 joblib
