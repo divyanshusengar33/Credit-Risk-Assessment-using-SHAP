@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrediSense AI – Credit Risk Assessment</title>
+<meta name="description" content="Machine learning credit risk assessment: estimate loan default probability from borrower profiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cssbanner" hidden role="alert"></div>
+<a class="skip" href="#assessment">Skip to assessment form</a>
+
+<body>
+<div id="cssbanner" hidden role="alert"></div>
+<a class="skip" href="#assessment">Skip to assessment form</a>
+
+<!-- NAVIGATION -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home" aria-label="CrediSense AI home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/></svg></span>CrediSense AI</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="menu" class="menu" aria-label="Primary">
+      <a href="#home">Home</a><a href="#assessment">Credit Assessment</a><a href="#how">How It Works</a>
+      <a class="btn btn-blue" href="#assessment">Analyze Credit Risk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge">AI-powered credit risk</span>
+      <h1>Smarter Credit Decisions. Powered by AI.</h1>
+      <p class="lead">Estimate a borrower's probability of loan default from their financial profile, in seconds.</p>
+      <div class="cta"><a class="btn btn-blue" href="#assessment">Start Assessment</a><a class="link" href="#how">How It Works</a></div>
+    </div>
+    <div class="preview" role="img" aria-label="Illustrative preview. Not a real prediction.">
+      <div class="p-head"><span>Credit risk analysis</span><span class="tag">Illustration</span></div>
+      <svg viewBox="0 0 120 68" class="pg" aria-hidden="true"><path d="M10 62a50 50 0 0 1 100 0" fill="none" stroke="#25344d" stroke-width="10" stroke-linecap="round"/><path d="M10 62a50 50 0 0 1 100 0" fill="none" stroke="#3978F6" stroke-width="10" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="85"/></svg>
+      <ul class="prof" aria-hidden="true"><li><span>Income</span><b style="width:62%"></b></li><li><span>Loan size</span><b style="width:38%"></b></li><li><span>Credit history</span><b style="width:74%"></b></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="features">
+  <div class="wrap fcards">
+    <article><h3>Machine Learning Analysis</h3><p>A trained model reads the borrower's profile.</p></article>
+    <article><h3>Probability-Based Prediction</h3><p>See the chance of default, not just a label.</p></article>
+    <article><h3>Optimized Classification Threshold</h3><p>Risk classes use a tuned cut-off.</p></article>
+    <article><h3>Instant Risk Assessment</h3><p>Results arrive within moments.</p></article>
+  </div>
+</section>
+
+<section class="sec soft" id="assessment">
+  <div class="wrap">
+    <h2>Credit Assessment</h2>
+    <p class="sub">Enter the applicant's details. All 11 fields are required.</p>
+    <form id="form" class="card" novalidate>
+      <fieldset>
+        <legend>Personal Information</legend>
+        <div class="grid">
+          <div class="field"><label for="person_age">Applicant age</label>
+            <input id="person_age" name="person_age" type="number" min="18" step="1" inputmode="numeric" placeholder="e.g. 25" required>
+            <small class="hint">Years, 18 or older.</small><small class="err" id="err-person_age" role="alert"></small></div>
+          <div class="field"><label for="person_income">Annual income (currency units)</label>
+            <div class="affix"><span>$</span><input id="person_income" name="person_income" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 60000" required></div>
+            <small class="hint">Yearly income before tax.</small><small class="err" id="err-person_income" role="alert"></small></div>
+          <div class="field"><label for="person_home_ownership">Home ownership</label>
+            <select id="person_home_ownership" name="person_home_ownership" required>
+              <option value="" selected disabled>Select…</option>
+              <option>RENT</option><option>OWN</option><option>MORTGAGE</option><option>OTHER</option></select>
+            <small class="hint">Current housing situation.</small><small class="err" id="err-person_home_ownership" role="alert"></small></div>
+          <div class="field"><label for="person_emp_length">Employment length (years)</label>
+            <input id="person_emp_length" name="person_emp_length" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 3.5" required>
+            <small class="hint">Decimals allowed.</small><small class="err" id="err-person_emp_length" role="alert"></small></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Loan Information</legend>
+        <div class="grid">
+          <div class="field"><label for="loan_intent">Loan intent</label>
+            <select id="loan_intent" name="loan_intent" required>
+              <option value="" selected disabled>Select…</option>
+              <option>PERSONAL</option><option>EDUCATION</option><option>MEDICAL</option><option>VENTURE</option><option>HOMEIMPROVEMENT</option><option>DEBTCONSOLIDATION</option></select>
+            <small class="hint">What the loan is for.</small><small class="err" id="err-loan_intent" role="alert"></small></div>
+          <div class="field"><label for="loan_grade">Loan grade</label>
+            <select id="loan_grade" name="loan_grade" required>
+              <option value="" selected disabled>Select…</option>
+              <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select>
+            <small class="hint">Grade A to G.</small><small class="err" id="err-loan_grade" role="alert"></small></div>
+          <div class="field"><label for="loan_amnt">Loan amount</label>
+            <div class="affix"><span>$</span><input id="loan_amnt" name="loan_amnt" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 10000" required></div>
+            <small class="hint">Requested principal.</small><small class="err" id="err-loan_amnt" role="alert"></small></div>
+          <div class="field"><label for="loan_int_rate">Loan interest rate</label>
+            <div class="affix"><input id="loan_int_rate" name="loan_int_rate" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 12.5" required><span>%</span></div>
+            <small class="hint">Annual rate in percent.</small><small class="err" id="err-loan_int_rate" role="alert"></small></div>
+          <div class="field"><label for="loan_percent_income">Loan as a share of income</label>
+            <input id="loan_percent_income" name="loan_percent_income" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 0.17" required>
+            <small class="hint" id="pct-hint">Enter a decimal: 0.17 means 17%.</small><small class="err" id="err-loan_percent_income" role="alert"></small></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Credit History</legend>
+        <div class="grid">
+          <div class="field"><label for="cb_person_default_on_file">Previous default history</label>
+            <select id="cb_person_default_on_file" name="cb_person_default_on_file" required>
+              <option value="" selected disabled>Select…</option>
+              <option value="Y">Y (Previous Default)</option><option value="N">N (No Previous Default)</option></select>
+            <small class="hint">Any default on file.</small><small class="err" id="err-cb_person_default_on_file" role="alert"></small></div>
+          <div class="field"><label for="cb_person_cred_hist_length">Credit history length (years)</label>
+            <input id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 4" required>
+            <small class="hint">Years of credit history.</small><small class="err" id="err-cb_person_cred_hist_length" role="alert"></small></div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-blue" id="submit"><span class="spin" aria-hidden="true"></span><span id="submit-label">Analyze Credit Risk</span></button>
+        <button type="button" class="btn btn-ghost-dark" id="reset">Reset Form</button>
+      </div>
+      <div id="apierr" class="apierr" role="alert" hidden></div>
+    </form>
+    <div id="results" class="results" tabindex="-1" hidden>
+      <div class="card res">
+        <div class="res-top"><div><span class="k">Risk Classification</span><strong class="pill" id="v-text"></strong></div>
+          <button type="button" class="btn btn-ghost-dark" id="another">Analyze Another Application</button></div>
+        <dl class="stats" aria-live="polite">
+          <div><dt>Default Probability</dt><dd id="r-prob"></dd></div>
+          <div><dt>Decision Threshold</dt><dd id="r-thr"></dd></div>
+          <div><dt>Prediction Class</dt><dd id="r-pred"></dd></div>
+        </dl>
+        <div class="meter" id="meter" role="img"><span class="meter-fill" id="meter-fill"></span><span class="meter-mark" id="meter-mark"></span></div>
+        <div class="meter-leg"><span>0%</span><span id="r-thr-leg"></span><span>100%</span></div>
+        <p class="interp" id="r-interp"></p>
+        <p class="note">Prediction 0 is Low Risk and 1 is High Risk, using the backend's optimized threshold. This is a statistical estimate, not a guaranteed outcome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" id="how">
+  <div class="wrap">
+    <h2>How It Works</h2>
+    <ol class="steps">
+      <li><b>1</b><h3>Enter Applicant Details</h3><p>Borrower, loan and credit history information.</p></li>
+      <li><b>2</b><h3>Machine Learning Analysis</h3><p>The trained model processes the application.</p></li>
+      <li><b>3</b><h3>Receive Risk Prediction</h3><p>Get the default probability and a risk class.</p></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/></svg></span>CrediSense AI</a>
+    <nav aria-label="Footer"><a href="#home">Home</a><a href="#assessment">Credit Assessment</a><a href="#how">How It Works</a></nav>
+  </div>
+  <div class="wrap legal">
+    <p>Disclaimer: This application provides machine learning-based risk estimates for informational and educational purposes. Predictions are not financial advice or a definitive lending decision.</p>
+    <p>&copy; <span id="year">2026</span> CrediSense AI</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
