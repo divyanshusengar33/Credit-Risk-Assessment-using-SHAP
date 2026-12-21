@@ -5,27 +5,32 @@ from contextlib import asynccontextmanager
 import joblib
 import pandas as pd
 
-from fastapi import FastAPI
-from pydantic import BaseModel
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 
-# Project directory
+# Project paths
 BASE_DIR = Path(__file__).resolve().parent
-
-# Model storage
 MODEL_PATH = BASE_DIR / "models" / "credit_risk_model.pkl"
 THRESHOLD_PATH = BASE_DIR / "models" / "best_threshold.pkl"
+STATIC_DIR = BASE_DIR / "static"
 
 ml_model = {}
 
 
-# Load ML model during application startup
+# Load saved model when application starts
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
+
+    if not THRESHOLD_PATH.exists():
+        raise FileNotFoundError(f"Threshold not found: {THRESHOLD_PATH}")
 
     ml_model["model"] = joblib.load(MODEL_PATH)
-    ml_model["threshold"] = joblib.load(THRESHOLD_PATH)
+    ml_model["threshold"] = float(joblib.load(THRESHOLD_PATH))
 
     yield
 
@@ -34,15 +39,24 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Credit Risk Assessment API",
-    description="ML-powered Credit Risk Prediction",
+    description="Credit default prediction using XGBoost",
     version="1.0.0",
     lifespan=lifespan
 )
 
 
-# Input validation
-class LoanApplication(BaseModel):
+# CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
+
+# Input data validation
+class LoanApplication(BaseModel):
     person_age: int
     person_income: float
     person_home_ownership: str
@@ -56,43 +70,53 @@ class LoanApplication(BaseModel):
     cb_person_cred_hist_length: int
 
 
-# Health check
+# Health check endpoint
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy",
-        "message": "Credit Risk API is running"
+        "model_loaded": "model" in ml_model
     }
 
 
-# Prediction endpoint
+# Credit risk prediction endpoint
 @app.post("/predict")
 def predict(data: LoanApplication):
 
-    input_df = pd.DataFrame([data.dict()])
+    if "model" not in ml_model:
+        raise HTTPException(
+            status_code=503,
+            detail="Model is not loaded"
+        )
 
-    probability = ml_model["model"].predict_proba(
-        input_df
-    )[:, 1][0]
+    try:
+        input_df = pd.DataFrame([data.model_dump()])
 
-    threshold = ml_model["threshold"]
+        probability = float(
+            ml_model["model"].predict_proba(input_df)[0, 1]
+        )
 
-    prediction = int(probability >= threshold)
+        threshold = ml_model["threshold"]
 
-    return {
-        "default_probability": float(probability),
-        "default_prediction": prediction,
-        "threshold": float(threshold),
-        "Result": "High Risk" if prediction == 1 else "Low Risk"
-    }
+        prediction = int(probability >= threshold)
+
+        return {
+            "default_probability": probability,
+            "default_prediction": prediction,
+            "threshold": threshold,
+            "Result": "High Risk" if prediction == 1 else "Low Risk"
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Prediction failed: {str(error)}"
+        )
 
 
-# Serve frontend
+# Serve frontend files
 app.mount(
     "/",
-    StaticFiles(
-        directory=str(BASE_DIR / "static"),
-        html=True
-    ),
+    StaticFiles(directory=str(STATIC_DIR), html=True),
     name="static"
 )

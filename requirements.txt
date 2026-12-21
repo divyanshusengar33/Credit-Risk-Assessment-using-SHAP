@@ -1,7 +1,10 @@
 fastapi
 uvicorn[standard]
 pydantic
-pandas
 numpy
+pandas
+scipy
 scikit-learn
+xgboost
+shap
 joblib
